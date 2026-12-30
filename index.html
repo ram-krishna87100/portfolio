@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Developer Portfolio showcasing bio, technical skills, and featured projects.">
+  <title>[YOUR_NAME] — Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    /* =========================================
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+========================================= */
+:root {
+  /* Dark-slate developer palette */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-elevated: #172033;
+  --border-subtle: #334155;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Sizing */
+  --container-max: 1120px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+  --space-section: 4rem;
+  --transition: 0.2s ease-in-out;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Prevents sticky header from overlapping section headings on anchor click */
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevents horizontal overflow at all widths */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Accessible focus rings */
+a:focus-visible,
+label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   3. HEADER & MOBILE-FIRST NAVIGATION
+========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  position: relative;
+}
+
+.brand-logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+.logo-bracket {
+  color: var(--accent);
+}
+
+/* Hide checkbox used for CSS-only mobile menu */
+.menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.menu-icon .bar {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Mobile dropdown menu */
+.main-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1.25rem 1.25rem;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+/* Expand nav when toggle checkbox is checked */
+.menu-toggle:checked ~ .main-nav {
+  max-height: 300px;
+}
+
+/* Transform hamburger icon into an X */
+.menu-toggle:checked + .menu-icon .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle:checked + .menu-icon .bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle:checked + .menu-icon .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   4. HERO / BIO SECTION
+========================================= */
+.hero-section {
+  padding: 4rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.hero-role {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.hero-bio {
+  color: var(--text-secondary);
+  max-width: 56ch;
+  margin-bottom: 2rem;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+  background-color: transparent;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-badge {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.08);
+}
+
+.avatar-initials {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* =========================================
+   5. SECTIONS, SKILLS & PROJECTS (CSS Grid)
+========================================= */
+.section {
+  padding: var(--space-section) 0;
+}
+
+.section-alt {
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+}
+
+/* Mobile-first single-column grids */
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.skill-card,
+.project-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.skill-card:hover,
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card-title,
+.project-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(56, 189, 248, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.tag-subtle {
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+/* Flexbox inside project cards keeps action links aligned along bottom edge */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.project-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.text-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.text-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* =========================================
+   6. FOOTER & SOCIAL LINKS
+========================================= */
+.site-footer {
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  padding: 3rem 0 1.5rem;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.footer-text {
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.email-link {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.email-link:hover {
+  text-decoration: underline;
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.social-link {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.social-link:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  padding-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* =========================================
+   7. RESPONSIVE BREAKPOINTS
+   Mobile: <= 640px (Base styles above)
+   Tablet: 641px – 1024px
+   Desktop: > 1024px
+========================================= */
+
+/* Tablet */
+@media (min-width: 641px) {
+  .menu-icon {
+    display: none;
+  }
+
+  .main-nav {
+    position: static;
+    max-height: none;
+    background: transparent;
+    border-bottom: none;
+    overflow: visible;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: 1.75rem;
+  }
+
+  .nav-cta {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+  }
+
+  .nav-cta:hover {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  :root {
+    --space-section: 5.5rem;
+  }
+
+  .hero-section {
+    padding: 6rem 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.4fr 0.6fr;
+  }
+
+  .avatar-badge {
+    width: 220px;
+    height: 220px;
+  }
+
+  .avatar-initials {
+    font-size: 3.5rem;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+<body>
+
+  <!-- =========================
+       HEADER & STICKY NAVIGATION
+       Uses a CSS-only checkbox toggle for accessible mobile menu
+  ========================== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="brand-logo" aria-label="Go to top">
+        <span class="logo-bracket">&lt;</span>[INITIALS]<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <!-- CSS-only Mobile Menu Toggle -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="menu-icon" aria-hidden="true">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =========================
+         HERO / BIO SECTION
+    ========================== -->
+    <section id="about" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="hero-title">[YOUR_NAME]</h1>
+          <h2 class="hero-role">[YOUR_ROLE — e.g., Full-Stack Developer &amp; CS Student]</h2>
+          <p class="hero-bio">
+            [YOUR_BIO — e.g., I build clean, responsive web applications and practical software solutions. Focused on mastering core fundamentals, scalable architecture, and thoughtful user experiences.]
+          </p>
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="[RESUME_URL]" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Download Resume</a>
+          </div>
+        </div>
+
+        <!-- Clean Avatar / Initials Badge Placeholder -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="avatar-badge">
+            <span class="avatar-initials">[YN]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SKILLS SECTION (CSS Grid)
+    ========================== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">Core languages, frameworks, and tools I work with.</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3 class="card-title">Frontend</h3>
+            <ul class="tag-list">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3 / Flexbox &amp; Grid</li>
+              <li class="tag">JavaScript (ES6+)</li>
+              <li class="tag">[ADD_FRAMEWORK]</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="card-title">Backend &amp; Databases</h3>
+            <ul class="tag-list">
+              <li class="tag">[LANGUAGE_1]</li>
+              <li class="tag">[LANGUAGE_2]</li>
+              <li class="tag">SQL / RDBMS</li>
+              <li class="tag">REST APIs</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="card-title">Tools &amp; Workflow</h3>
+            <ul class="tag-list">
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag">VS Code</li>
+              <li class="tag">Responsive Design</li>
+              <li class="tag">[ADD_TOOL]</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PROJECTS SECTION (CSS Grid + Flexbox Cards)
+    ========================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Selected builds highlighting practical problem-solving.</p>
+        </header>
+
+        <div class="projects-grid">
+          <!-- Project Card 1 -->
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title">[PROJECT_1_TITLE]</h3>
+              <p class="project-desc">
+                [Short impact description: what problem this project solves and what key feature or outcome you delivered.]
+              </p>
+              <ul class="tag-list project-tags">
+                <li class="tag tag-subtle">HTML5</li>
+                <li class="tag tag-subtle">CSS3</li>
+                <li class="tag tag-subtle">JavaScript</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="[PROJECT_1_GITHUB_URL]" class="text-link" target="_blank" rel="noopener noreferrer" aria-label="View source code for Project 1 on GitHub">GitHub &nearr;</a>
+              <a href="[PROJECT_1_LIVE_URL]" class="text-link" target="_blank" rel="noopener noreferrer" aria-label="View live demo for Project 1">Live Demo &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title">[PROJECT_2_TITLE]</h3>
+              <p class="project-desc">
+                [Short impact description: highlight responsive UI, database integration, or user workflow improvements.]
+              </p>
+              <ul class="tag-list project-tags">
+                <li class="tag tag-subtle">[TECH_1]</li>
+                <li class="tag tag-subtle">[TECH_2]</li>
+                <li class="tag tag-subtle">[TECH_3]</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="[PROJECT_2_GITHUB_URL]" class="text-link" target="_blank" rel="noopener noreferrer" aria-label="View source code for Project 2 on GitHub">GitHub &nearr;</a>
+              <a href="[PROJECT_2_LIVE_URL]" class="text-link" target="_blank" rel="noopener noreferrer" aria-label="View live demo for Project 2">Live Demo &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article class="project-card">
+            <div class="project-body">
+              <h3 class="project-title">[PROJECT_3_TITLE]</h3>
+              <p class="project-desc">
+                [Short impact description: summarize the architecture, performance focus, or real-world use case.]
+              </p>
+              <ul class="tag-list project-tags">
+                <li class="tag tag-subtle">[TECH_1]</li>
+                <li class="tag tag-subtle">[TECH_2]</li>
+                <li class="tag tag-subtle">[TECH_3]</li>
+              </ul>
+            </div>
+            <div class="project-links">
+              <a href="[PROJECT_3_GITHUB_URL]" class="text-link" target="_blank" rel="noopener noreferrer" aria-label="View source code for Project 3 on GitHub">GitHub &nearr;</a>
+              <a href="[PROJECT_3_LIVE_URL]" class="text-link" target="_blank" rel="noopener noreferrer" aria-label="View live demo for Project 3">Live Demo &nearr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       FOOTER & SOCIAL LINKS
+  ========================== -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <h2 class="footer-title">Let's Connect</h2>
+        <p class="footer-text">Open to internships, collaborations, and interesting software projects.</p>
+        <a href="mailto:[YOUR_EMAIL]" class="email-link">[YOUR_EMAIL]</a>
+      </div>
+
+      <nav aria-label="Social Links">
+        <ul class="social-list">
+          <li>
+            <a href="[GITHUB_URL]" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">GitHub</a>
+          </li>
+          <li>
+            <a href="[LINKEDIN_URL]" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">LinkedIn</a>
+          </li>
+          <li>
+            <a href="[TWITTER_OR_PORTFOLIO_URL]" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="X or Portfolio Profile">X / Twitter</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 [YOUR_NAME]. Built with semantic HTML5 &amp; CSS3.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
